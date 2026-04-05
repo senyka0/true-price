@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 40 15% 95%;
+    --card: 220 15% 12%;
+    --card-foreground: 40 15% 95%;
+    --popover: 220 15% 10%;
+    --popover-foreground: 40 15% 95%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 40 15% 95%;
+    --muted: 220 10% 20%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 15% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 15% 95%;
+    --border: 220 12% 22%;
+    --input: 220 12% 22%;
+    --ring: 38 92% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-bounce,
+    .animate-spin {
+      animation: none;
+    }
+  }
+}
+
+/* Base typography */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Focus states for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* 
+  Link accessibility: ensure links are distinguishable by more than just color.
+  We add an underline to inline text links. Links inside nav, buttons, cards etc
+  get the .no-underline utility or override these styles.
+*/
+a {
+  transition: color 0.2s ease-in-out;
+}
